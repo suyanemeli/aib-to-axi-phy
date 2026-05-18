@@ -1,3 +1,0 @@
-${IMPL_RTL_DIR}/axi4_aib_tools/rtl/axi_mm/axi_mm_slave_top.sv
-${IMPL_RTL_DIR}/axi4_aib_tools/rtl/axi_mm/axi_mm_slave_concat.sv
-${IMPL_RTL_DIR}/axi4_aib_tools/rtl/axi_mm/axi_mm_slave_name.sv

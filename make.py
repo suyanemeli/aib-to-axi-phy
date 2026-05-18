@@ -64,11 +64,21 @@ def create_build_environment(config: Configuration) -> None:
     if not os.path.exists(source_file):
         print(f"Error: File '{source_file}' not found")
         sys.exit(1)
-    
-    # Create build directory
+        
+# Create build directory safely
     build_dir = "build"
-    if not os.path.exists(build_dir):
-        #shutil.rmtree(build_dir)
+    if os.path.exists(build_dir):
+        # Em vez de deletar a pasta, limpamos o conteúdo interno para evitar erros de permissão do SO
+        for filename in os.listdir(build_dir):
+            file_path = os.path.join(build_dir, filename)
+            try:
+                if os.path.isfile(file_path) or os.path.islink(file_path):
+                    os.unlink(file_path)
+                elif os.path.isdir(file_path):
+                    shutil.rmtree(file_path)
+            except Exception as e:
+                print(f"Warning: Could not delete {file_path}: {e}")
+    else:
         os.makedirs(build_dir)
     
     # Process the filelist
